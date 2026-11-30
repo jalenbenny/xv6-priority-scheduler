@@ -433,6 +433,57 @@ kwait(uint64 addr)
 //  - swtch to start running that process.
 //  - eventually that process transfers control
 //    via swtch back to the scheduler.
+#ifdef SCHED_PRIORITY
+// [BF+SK] priority scheduler: highest priority wins, round-robin within a level
+void
+scheduler(void)
+{
+  struct proc *p;
+  struct cpu *c = mycpu();
+  static int last = 0;
+
+  c->proc = 0;
+  for (;;) {
+    intr_on();
+    intr_off();
+
+    // Pass 1: best priority among runnable processes
+    int best = MAXPRIO + 1;
+    for (p = proc; p < &proc[NPROC]; p++) {
+      acquire(&p->lock);
+      if (p->state == RUNNABLE && p->priority < best)
+        best = p->priority;
+      release(&p->lock);
+    }
+
+    if (best > MAXPRIO) {
+      asm volatile("wfi");
+      continue;
+    }
+
+    // Pass 2: round-robin among processes at that priority
+    for (int i = 0; i < NPROC; i++) {
+      p = &proc[(last + 1 + i) % NPROC];
+      acquire(&p->lock);
+      if (p->state == RUNNABLE && p->priority == best) {
+#ifdef AGING
+        p->priority = p->basepriority;
+        p->waitticks = 0;
+#endif
+        p->state = RUNNING;
+        c->proc = p;
+        swtch(&c->context, &p->context);
+        mycpu()->intena = 0;
+        c->proc = 0;
+        last = p - proc;
+        release(&p->lock);
+        break;
+      }
+      release(&p->lock);
+    }
+  }
+}
+#else
 void
 scheduler(void)
 {
@@ -476,6 +527,7 @@ scheduler(void)
     }
   }
 }
+#endif // [BF+SK]
 
 // Switch to scheduler.  Must hold only p->lock
 // and have changed proc->state. Saves and restores

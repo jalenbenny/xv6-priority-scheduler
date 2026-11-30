@@ -79,6 +79,12 @@ CFLAGS += -fno-builtin-free
 CFLAGS += -fno-builtin-memcpy -Wno-main
 CFLAGS += -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-vprintf
 CFLAGS += -I.
+# [BF+SK] scheduler selection
+SCHEDULER ?= RR
+CFLAGS += -DSCHED_$(SCHEDULER)
+ifeq ($(AGING),1)
+CFLAGS += -DAGING
+endif
 CFLAGS += $(shell $(CC) -fno-stack-protector -E -x c /dev/null >/dev/null 2>&1 && echo -fno-stack-protector)
 
 # Disable PIE when possible (for Ubuntu 16.10 toolchain)
