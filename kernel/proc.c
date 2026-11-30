@@ -125,6 +125,11 @@ found:
   p->pid = allocpid();
   p->state = USED;
 
+  // [BF+SK]
+  p->priority = p->basepriority = DEFPRIO;
+  p->waitticks = 0;
+  p->runticks = 0;
+
   // Allocate a trapframe page.
   if ((p->trapframe = (struct trapframe *)kalloc()) == 0) {
     freeproc(p);
@@ -274,6 +279,9 @@ kfork(void)
     return -1;
   }
   np->sz = p->sz;
+
+  // [BF+SK] child inherits parent's base priority
+  np->priority = np->basepriority = p->basepriority;
 
   // copy saved user registers.
   *(np->trapframe) = *(p->trapframe);

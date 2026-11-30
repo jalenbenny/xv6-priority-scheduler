@@ -12,3 +12,9 @@
 #define FSSIZE      2000              // size of file system in blocks
 #define MAXPATH     128               // maximum file path name
 #define USERSTACK   1                 // user stack pages
+
+// [BF+SK] priority scheduler
+#define MINPRIO      0     // highest priority
+#define MAXPRIO      10    // lowest priority
+#define DEFPRIO      5     // default for new processes
+#define AGE_TICKS    50    // ticks waiting before a priority boost

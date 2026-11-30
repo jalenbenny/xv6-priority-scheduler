@@ -101,4 +101,10 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
+
+ // [BF+SK] priority scheduler
+  int priority;
+  int basepriority;
+  int waitticks;
+  int runticks;
 };
