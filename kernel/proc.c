@@ -799,3 +799,19 @@ getpriority(int pid)
 }
 
 
+
+// [BF+SK] aging: called once per tick, boosts processes that wait too long
+void
+age(void)
+{
+  struct proc *p;
+  for (p = proc; p < &proc[NPROC]; p++) {
+    acquire(&p->lock);
+    if (p->state == RUNNABLE && ++p->waitticks >= AGE_TICKS) {
+      if (p->priority > MINPRIO)
+        p->priority--;
+      p->waitticks = 0;
+    }
+    release(&p->lock);
+  }
+}
