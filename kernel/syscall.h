@@ -23,6 +23,6 @@
 #define SYS_sync   22
 
 // [BF+SK]
-#define SYS_setpriority 22
-#define SYS_getpriority 23
-#define SYS_getruntime  24
+#define SYS_setpriority 23
+#define SYS_getpriority 24
+#define SYS_getruntime  25
