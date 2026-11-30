@@ -709,3 +709,41 @@ procdump(void)
     printk("\n");
   }
 }
+
+// [BF+SK] priority helpers
+int
+setpriority(int pid, int prio)
+{
+  struct proc *p;
+  if(prio < MINPRIO || prio > MAXPRIO)
+    return -1;
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    if(p->pid == pid && p->state != UNUSED){
+      p->priority = p->basepriority = prio;
+      p->waitticks = 0;
+      release(&p->lock);
+      return 0;
+    }
+    release(&p->lock);
+  }
+  return -1;
+}
+
+int
+getpriority(int pid)
+{
+  struct proc *p;
+  for(p = proc; p < &proc[NPROC]; p++){
+    acquire(&p->lock);
+    if(p->pid == pid && p->state != UNUSED){
+      int prio = p->basepriority;
+      release(&p->lock);
+      return prio;
+    }
+    release(&p->lock);
+  }
+  return -1;
+}
+
+

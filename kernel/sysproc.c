@@ -110,3 +110,26 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+// [BF+SK]
+uint64
+sys_setpriority(void)
+{
+  int pid, prio;
+  argint(0, &pid);
+  argint(1, &prio);
+  return setpriority(pid, prio);
+}
+
+uint64
+sys_getpriority(void)
+{
+  int pid;
+  argint(0, &pid);
+  return getpriority(pid);
+}
+
+uint64
+sys_getruntime(void)
+{
+  return myproc()->runticks;
+}
