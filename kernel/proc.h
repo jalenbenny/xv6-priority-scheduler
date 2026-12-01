@@ -102,7 +102,7 @@ struct proc {
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
 
- // [BF+SK] priority scheduler
+  // [BF+SK] priority scheduler
   int priority;
   int basepriority;
   int waitticks;

@@ -767,11 +767,11 @@ int
 setpriority(int pid, int prio)
 {
   struct proc *p;
-  if(prio < MINPRIO || prio > MAXPRIO)
+  if (prio < MINPRIO || prio > MAXPRIO)
     return -1;
-  for(p = proc; p < &proc[NPROC]; p++){
+  for (p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
-    if(p->pid == pid && p->state != UNUSED){
+    if (p->pid == pid && p->state != UNUSED) {
       p->priority = p->basepriority = prio;
       p->waitticks = 0;
       release(&p->lock);
@@ -786,9 +786,9 @@ int
 getpriority(int pid)
 {
   struct proc *p;
-  for(p = proc; p < &proc[NPROC]; p++){
+  for (p = proc; p < &proc[NPROC]; p++) {
     acquire(&p->lock);
-    if(p->pid == pid && p->state != UNUSED){
+    if (p->pid == pid && p->state != UNUSED) {
       int prio = p->basepriority;
       release(&p->lock);
       return prio;
@@ -797,8 +797,6 @@ getpriority(int pid)
   }
   return -1;
 }
-
-
 
 // [BF+SK] aging: called once per tick, boosts processes that wait too long
 void

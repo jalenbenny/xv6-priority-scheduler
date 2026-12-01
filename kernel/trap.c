@@ -83,7 +83,7 @@ usertrap(void)
 
   // give up the CPU if this is a timer interrupt.
   if (which_dev == 2) {
-    p->runticks++;   // [BF+SK] count ticks this process ran
+    p->runticks++; // [BF+SK] count ticks this process ran
     yield();
   }
 
@@ -157,7 +157,7 @@ kerneltrap()
 
   // give up the CPU if this is a timer interrupt.
   if (which_dev == 2 && myproc() != 0) {
-    myproc()->runticks++;   // [BF+SK] count ticks this process ran
+    myproc()->runticks++; // [BF+SK] count ticks this process ran
     yield();
   }
 
@@ -176,7 +176,7 @@ clockintr()
     wakeup(&ticks);
     release(&tickslock);
 #ifdef AGING
-    age();   // [BF+SK]
+    age(); // [BF+SK]
 #endif
   }
 

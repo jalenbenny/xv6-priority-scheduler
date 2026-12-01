@@ -14,7 +14,7 @@
 #define USERSTACK   1                 // user stack pages
 
 // [BF+SK] priority scheduler
-#define MINPRIO      0     // highest priority
-#define MAXPRIO      10    // lowest priority
-#define DEFPRIO      5     // default for new processes
-#define AGE_TICKS    1     // ticks waiting before a one-level boost
+#define MINPRIO   0  // highest priority
+#define MAXPRIO   10 // lowest priority
+#define DEFPRIO   5  // default for new processes
+#define AGE_TICKS 1  // ticks waiting before a one-level boost

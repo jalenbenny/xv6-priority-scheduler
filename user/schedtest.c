@@ -21,8 +21,8 @@ main(int argc, char *argv[])
       for (unsigned long j = 0; j < WORK; j++)
         x++;
       (void)x;
-      printf("pid %d prio %d: ran %d ticks, done at tick %d\n",
-             getpid(), prio, getruntime(), uptime() - start);
+      printf("pid %d prio %d: ran %d ticks, done at tick %d\n", getpid(), prio,
+             getruntime(), uptime() - start);
       exit(0);
     }
   }
