@@ -92,3 +92,11 @@ All checks pass: invalid priorities and unknown pids return -1, the default prio
 - The round-robin position (`last`) is shared across CPUs without a lock. This can only change which equal-priority process runs next, never correctness.
 - Aging is linear: one level per waiting tick, reset to base priority after running.
 - Priority is not raised for processes holding resources (no priority inheritance).
+
+## Project documents
+
+- [MISSION.md](MISSION.md): mission statement
+- [CHANGES.md](CHANGES.md): what we changed and considered
+- [TESTING.md](TESTING.md): testing procedure
+- [TEAM.md](TEAM.md): who worked on what
+- [docs/Final_Report.pdf](docs/Final_Report.pdf): final report
